@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Anggota Kelompok Rahul — Lacak Fasum</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .team-page {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #1E3A8A 0%, #2563EB 280px, #F1F5F9 280px, #F1F5F9 100%);
+      padding: 28px 24px 64px;
+    }
+    .team-container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+    .team-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #FFFFFF;
+      margin-bottom: 36px;
+    }
+    .team-nav-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .team-nav-links a {
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .team-nav-links a:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+    .team-hero {
+      color: #FFFFFF;
+      margin-bottom: 32px;
+    }
+    .team-hero .eyebrow {
+      display: inline-block;
+      background: rgba(14, 165, 233, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .team-hero h1 {
+      font-size: 32px;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .team-hero p {
+      font-size: 14px;
+      opacity: 0.92;
+      max-width: 720px;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    .member-card {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+    }
+    .member-avatar {
+      width: 62px;
+      height: 62px;
+      min-width: 62px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #1E3A8A, #0EA5E9);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 20px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .member-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0F172A;
+      margin-bottom: 3px;
+    }
+    .member-nim {
+      font-size: 13px;
+      font-weight: 600;
+      color: #2563EB;
+      margin-bottom: 10px;
+    }
+    .member-role {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #EFF6FF;
+      color: #1E3A8A;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .member-desc {
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.55;
+    }
+    .course-banner {
+      margin-top: 24px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    @media (max-width: 780px) {
+      .team-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="team-page">
+    <div class="team-container">
+      <header class="team-topbar">
+        <div class="brand-lockup">
+          <div class="brand-badge">LF</div>
+          <div>
+            <div class="brand-title">Lacak Fasum</div>
+            <div class="brand-sub">Kelompok Rahul • Kelas IF-12-05</div>
+          </div>
+        </div>
+        <nav class="team-nav-links">
+          <a href="index.html">Login</a>
+          <a href="register.html">Register</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="team.html" style="background:#FFFFFF;color:#1E3A8A">Profil Anggota</a>
+        </nav>
+      </header>
+
+      <section class="team-hero">
+        <span class="eyebrow">TUGAS 12 — PaaS (VERCEL) • CAK3EAB3 KOMPUTASI AWAN &amp; TERDISTRIBUSI</span>
+        <h1>Profil Anggota Kelompok Rahul</h1>
+        <p>Tim pengembang aplikasi web pelaporan kerusakan fasilitas umum <strong>Lacak Fasum</strong> — Program Studi Teknik Informatika, Fakultas Informatika, Universitas Telkom Purwokerto (2026).</p>
+      </section>
+
+      <section class="team-grid">
+        <article class="member-card">
+          <div class="member-avatar">TS</div>
+          <div>
+            <div class="member-name">Tri Setyono Martyantoro</div>
+            <div class="member-nim">NIM: 103112400279 • Kelas IF-12-05</div>
+            <span class="member-role">Back-end &amp; Cloud Deployment (IaaS / PaaS)</span>
+            <p class="member-desc">Mengembangkan REST API Flask (HTTP &amp; JSON/dict), integrasi autentikasi sesi, deployment EC2 Linux (IaaS), serta publikasi Front-end Lacak Fasum pada platform PaaS Vercel.</p>
+          </div>
+        </article>
+
+        <article class="member-card">
+          <div class="member-avatar" style="background:linear-gradient(135deg,#2563EB,#38BDF8)">RC</div>
+          <div>
+            <div class="member-name">Rifa Cahya Ariby</div>
+            <div class="member-nim">NIM: 103112400268 • Kelas IF-12-05</div>
+            <span class="member-role">UI/UX Design &amp; Front-end Developer</span>
+            <p class="member-desc">Merancang design system, high-fidelity wireframe 10 fitur komitmen Lacak Fasum, serta mengimplementasikan antarmuka responsif HTML5, CSS3, dan JavaScript.</p>
+          </div>
+        </article>
+
+        <article class="member-card">
+          <div class="member-avatar" style="background:linear-gradient(135deg,#0284C7,#0EA5E9)">SF</div>
+          <div>
+            <div class="member-name">Shafa Farel Azka</div>
+            <div class="member-nim">NIM: 103112400259 • Kelas IF-12-05</div>
+            <span class="member-role">Network &amp; Cloud Platform Analyst</span>
+            <p class="member-desc">Menganalisis topologi jaringan, arsitektur cloud, terminologi platform PaaS Vercel (Firewall, Build/Runtime Logs, Domains, Observability, Analytics), serta aspek keamanan aplikasi.</p>
+          </div>
+        </article>
+
+        <article class="member-card">
+          <div class="member-avatar" style="background:linear-gradient(135deg,#1D4ED8,#06B6D4)">MH</div>
+          <div>
+            <div class="member-name">Muhammad Haidar Amanullah</div>
+            <div class="member-nim">NIM: 103112400262 • Kelas IF-12-05</div>
+            <span class="member-role">Cloud Architecture &amp; QA Specialist</span>
+            <p class="member-desc">Menyusun arsitektur Three-Tier Multi-AZ, evaluasi perbandingan model layanan PaaS vs IaaS, pengujian fungsionalitas aplikasi, serta dokumentasi teknis proyek.</p>
+          </div>
+        </article>
+      </section>
+
+      <footer class="course-banner">
+        <div>
+          <strong style="color:#0F172A;font-size:14px">Dosen Pengampu: Ipam Fuaddina Adam, ST., M.Kom</strong>
+          <div style="font-size:12.5px;color:#64748B;margin-top:2px">Program Studi Teknik Informatika • Fakultas Informatika • Universitas Telkom Purwokerto</div>
+        </div>
+        <a href="index.html" class="btn btn-primary" style="text-decoration:none">Buka Aplikasi Lacak Fasum →</a>
+      </footer>
+    </div>
+  </div>
+</body>
+</html>
