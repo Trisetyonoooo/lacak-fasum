@@ -1,0 +1,24 @@
+{
+  "name": "lacak-fasum-frontend",
+  "version": "1.3.0",
+  "private": true,
+  "description": "Front-end aplikasi web pelaporan kerusakan fasilitas umum Lacak Fasum (Kelompok Rahul - IF-12-05) dengan penerapan prinsip Twelve-Factor App.",
+  "scripts": {
+    "build:config": "node scripts/generate-config.js",
+    "dev": "node scripts/generate-config.js && serve -s . -l 3000",
+    "start": "serve -s . -l ${PORT:-3000}"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "serve": "^14.2.4"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Trisetyonoooo/lacak-fasum.git"
+  },
+  "author": "Kelompok Rahul — IF-12-05 Universitas Telkom Purwokerto",
+  "license": "MIT"
+}

@@ -1,7 +1,9 @@
-import os
+import logging
+import sys
 from functools import wraps
 from flask import Flask, jsonify, request, session
 
+from config import Config
 from data_store import (
     hash_password,
     load_store,
@@ -11,10 +13,15 @@ from data_store import (
     verify_password,
 )
 
+logging.basicConfig(
+    stream=sys.stdout,
+    level=getattr(logging, Config.LOG_LEVEL, logging.INFO),
+    format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
+)
+logger = logging.getLogger("lacak_fasum")
+
 app = Flask(__name__)
-app.config["SECRET_KEY"] = os.environ.get("LACAK_FASUM_SECRET_KEY", "lacak-fasum-dev-secret-key-2026")
-app.config["SESSION_COOKIE_HTTPONLY"] = True
-app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config.from_object(Config)
 
 VALID_STATUSES = {"Menunggu", "Diproses", "Selesai"}
 
@@ -22,7 +29,7 @@ VALID_STATUSES = {"Menunggu", "Diproses", "Selesai"}
 @app.after_request
 def add_cors_headers(response):
     origin = request.headers.get("Origin")
-    if origin:
+    if origin and ("*" in Config.CORS_ALLOWED_ORIGINS or origin in Config.CORS_ALLOWED_ORIGINS):
         response.headers["Access-Control-Allow-Origin"] = origin
         response.headers["Access-Control-Allow-Credentials"] = "true"
         response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
@@ -81,7 +88,8 @@ def admin_required(fn):
 @app.route("/api/health", methods=["GET"])
 def health():
     return jsonify({
-        "service": "Lacak Fasum Backend API",
+        "service": Config.APP_NAME,
+        "environment": Config.APP_ENV,
         "status": "healthy",
         "storage": "JSON/dict (No Database)",
         "timestamp": now_iso(),
@@ -512,5 +520,5 @@ def delete_user(user_id: int):
 
 
 if __name__ == "__main__":
-    port = int(os.environ.get("PORT", "5000"))
-    app.run(host="0.0.0.0", port=port, debug=True)
+    logger.info("Starting %s in %s mode on %s:%s", Config.APP_NAME, Config.APP_ENV, Config.HOST, Config.PORT)
+    app.run(host=Config.HOST, port=Config.PORT, debug=Config.DEBUG)

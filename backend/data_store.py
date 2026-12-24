@@ -5,8 +5,10 @@ import secrets
 from datetime import datetime, timezone
 from threading import Lock
 
-DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
-DATA_FILE = os.path.join(DATA_DIR, "store.json")
+from config import Config
+
+DATA_FILE = os.path.abspath(Config.DATA_FILE_PATH)
+DATA_DIR = os.path.dirname(DATA_FILE)
 _file_lock = Lock()
 
 

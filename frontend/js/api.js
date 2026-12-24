@@ -1,4 +1,10 @@
-const API_BASE = window.LACAK_FASUM_API || "http://localhost:5000/api";
+const APP_CONFIG = window.LACAK_FASUM_CONFIG || {
+  APP_NAME: "Lacak Fasum",
+  APP_ENV: "development",
+  API_BASE_URL: "http://localhost:5000/api",
+  ENABLE_DEMO_FALLBACK: true,
+};
+const API_BASE = window.LACAK_FASUM_API || APP_CONFIG.API_BASE_URL || "http://localhost:5000/api";
 const DEMO_KEY = "lacak_fasum_demo_store_v1";
 const DEMO_USER_KEY = "lacak_fasum_demo_user_v1";
 
@@ -157,7 +163,8 @@ function demoFallback(path, options = {}) {
 
 async function apiRequest(path, options = {}) {
   const isPublicHost = !["localhost", "127.0.0.1", ""].includes(window.location.hostname);
-  if (isPublicHost && !window.LACAK_FASUM_API) {
+  const configuredRemoteApi = Boolean(window.LACAK_FASUM_API || (APP_CONFIG.API_BASE_URL && !APP_CONFIG.API_BASE_URL.includes("localhost")));
+  if (isPublicHost && !configuredRemoteApi && APP_CONFIG.ENABLE_DEMO_FALLBACK) {
     return demoFallback(path, options);
   }
   try {
@@ -175,7 +182,7 @@ async function apiRequest(path, options = {}) {
     }
     return data;
   } catch (err) {
-    if (err instanceof TypeError) {
+    if (err instanceof TypeError && APP_CONFIG.ENABLE_DEMO_FALLBACK) {
       return demoFallback(path, options);
     }
     throw err;

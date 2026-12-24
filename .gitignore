@@ -2,7 +2,12 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+node_modules/
 .env
+backend/.env
+frontend/.env
+*.log
+~$*
 *.zip
 !releases/*.zip
 backend/data/store.json
